@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İlaç Takip — İlacını zamanında al, hiç unutma</title>
+<meta name="description" content="İlaç Takip, ilaçlarını zamanında almanı sağlayan sade, reklamsız ve ücretsiz bir hatırlatma uygulamasıdır. Verilerin sadece kendi telefonunda kalır.">
+<meta property="og:title" content="İlaç Takip">
+<meta property="og:description" content="İlacını zamanında al, hiç unutma. Sade, reklamsız, ücretsiz.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230E7C6B'/><g transform='rotate(-30 50 50)'><rect x='34' y='20' width='32' height='60' rx='16' fill='%23fff'/><path d='M34 50h32v14a16 16 0 0 1-16 16 16 16 0 0 1-16-16z' fill='%237BE0C4'/></g></svg>">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #ffffff;
+    --fg: #14201d;
+    --muted: #5d6d69;
+    --brand: #0E7C6B;
+    --brand-deep: #09485A;
+    --mint: #7BE0C4;
+    --surface: #f4faf8;
+    --border: #e3ede9;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1513;
+      --fg: #e9f2ef;
+      --muted: #9aada8;
+      --surface: #131f1c;
+      --border: #223330;
+    }
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: linear-gradient(160deg, #12907C 0%, #0E7C6B 45%, #09485A 100%);
+    color: #fff;
+    padding: 84px 0 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,.07); pointer-events: none;
+  }
+  .hero::before { width: 420px; height: 420px; top: -140px; right: -100px; }
+  .hero::after  { width: 300px; height: 300px; bottom: -160px; left: -80px; }
+  .hero-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em;
+  }
+  .accent-bar { width: 84px; height: 6px; border-radius: 3px; background: var(--mint); margin: 18px 0 20px; }
+  .hero p.lead { font-size: 1.2rem; color: #cdeee4; margin: 0 0 32px; max-width: 34ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; color: #0b4a41; text-decoration: none;
+    font-weight: 600; padding: 14px 26px; border-radius: 999px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.24); }
+  .btn.ghost { background: rgba(255,255,255,.12); color: #fff; box-shadow: none; border: 1px solid rgba(255,255,255,.3); }
+  .btn.ghost:hover { background: rgba(255,255,255,.2); }
+  .badge {
+    display: inline-block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 22px;
+  }
+  .hero-art { display: flex; justify-content: center; }
+  .hero-art svg { width: 100%; max-width: 280px; height: auto; filter: drop-shadow(0 18px 34px rgba(0,0,0,.3)); }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 76px 0; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); letter-spacing: -.015em; margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 40px; font-size: 1.05rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 26px 24px;
+  }
+  .card .ic {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--brand); color: #fff;
+    display: grid; place-items: center; margin-bottom: 16px;
+  }
+  .card .ic svg { width: 22px; height: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.06rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* ---------- SCREENSHOTS ---------- */
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .shot {
+    aspect-ratio: 9 / 19.5;
+    border-radius: 22px; overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid; place-items: center;
+    color: var(--muted); font-size: .82rem; text-align: center; padding: 12px;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- PRIVACY ---------- */
+  .privacy {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius); padding: 30px 32px;
+  }
+  .privacy h2 { margin-bottom: 12px; }
+  .privacy p { color: var(--muted); margin: 0 0 8px; }
+  .privacy a { color: var(--brand); font-weight: 600; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 0 56px; color: var(--muted); font-size: .9rem;
+  }
+  footer a { color: var(--brand); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .foot-row { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
+  .disclaimer { margin-top: 22px; font-size: .84rem; line-height: 1.6; opacity: .85; }
+
+  @media (max-width: 820px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-art { order: -1; }
+    .hero-art svg { max-width: 180px; }
+    .accent-bar, .hero p.lead { margin-left: auto; margin-right: auto; }
+    .cta-row { justify-content: center; }
+    .grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge">Ücretsiz · Reklamsız</span>
+      <h1>İlaç Takip</h1>
+      <div class="accent-bar"></div>
+      <p class="lead">İlacını zamanında al, hiç unutma. Kur, unut — o hatırlatsın.</p>
+      <div class="cta-row">
+        <!-- Yayına girdikten sonra buraya Play Store linkini yapıştır -->
+        <a class="btn" href="#" aria-label="Google Play'den indir">
+          <svg width="20" height="22" viewBox="0 0 24 26" fill="currentColor" aria-hidden="true">
+            <path d="M1.6.6C1.2 1 1 1.6 1 2.4v21.2c0 .8.2 1.4.6 1.8l.1.1L13.6 13.6v-.3L1.7.5l-.1.1z"/>
+            <path d="M17.5 17.6l-3.9-3.9v-.3l3.9-3.9.1.1 4.7 2.7c1.3.8 1.3 2 0 2.8l-4.7 2.6-.1-.1z"/>
+            <path d="M17.6 17.5L13.6 13.5 1.6 25.5c.4.5 1.1.5 1.9.1l14.1-8.1"/>
+            <path d="M17.6 8.5L3.5.4C2.7 0 2 0 1.6.5l12 12 4-4z"/>
+          </svg>
+          Google Play'den indir
+        </a>
+        <a class="btn ghost" href="#gizlilik">Gizlilik politikası</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-24 100 130)">
+          <rect x="55" y="35" width="90" height="190" rx="45" fill="#ffffff"/>
+          <path d="M55 130h90v50a45 45 0 0 1-45 45 45 45 0 0 1-45-45z" fill="#7BE0C4"/>
+          <rect x="55" y="126" width="90" height="7" fill="#0B5F52"/>
+          <rect x="74" y="60" width="14" height="42" rx="7" fill="#EAF7F3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="ozellikler">
+  <div class="wrap">
+    <h2>Ne yapar?</h2>
+    <p class="sub">Karmaşık ayar yok, hesap açma yok. Sadece işini yapar.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <h3>Zamanında bildirim</h3>
+        <p>İlaç saatin geldiğinde telefonunda hatırlatma belirir. Bildirimin üzerinden "İçtim" diyebilir ya da erteleyebilirsin.</p>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
+        <h3>Birden fazla ilaç</h3>
+        <p>Kaç ilaç kullanıyorsan hepsini ekle. Her biri için ayrı saat, doz ve kullanım sıklığı tanımla.</p>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+        <h3>Takip geçmişi</h3>
+        <p>Hangi ilacı ne zaman aldığını gör. "Acaba içtim mi?" dediğin anlarda işine yarar.</p>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Verilerin sende kalır</h3>
+        <p>Hesap açman gerekmez. Girdiğin bilgiler hiçbir sunucuya gitmez, sadece kendi telefonunda durur.</p>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64A9 9 0 1 1 5.64 19.36"/><path d="M2 2l20 20"/></svg></div>
+        <h3>Reklam yok</h3>
+        <p>Uygulama içi satın alma, abonelik veya reklam bulunmaz. Gizli ücret yok.</p>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>İnternetsiz çalışır</h3>
+        <p>Bağlantı gerekmez. Uçak modunda, çekmeyen yerde, her koşulda hatırlatmalar çalışır.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ekranlar" style="padding-top:0">
+  <div class="wrap">
+    <h2>Uygulamadan görüntüler</h2>
+    <p class="sub">Sade bir arayüz — ne yapacağını aramana gerek kalmaz.</p>
+
+    <div class="shots">
+      <!-- Ekran görüntülerini ekledikten sonra bu blokları
+           <div class="shot"><img src="ekran1.png" alt="Ana ekran"></div> ile değiştir -->
+      <div class="shot">Ana ekran<br>görseli buraya</div>
+      <div class="shot">İlaç ekleme<br>görseli buraya</div>
+      <div class="shot">Bildirim<br>görseli buraya</div>
+      <div class="shot">Geçmiş<br>görseli buraya</div>
+    </div>
+  </div>
+</section>
+
+<section id="gizlilik" style="padding-top:0">
+  <div class="wrap">
+    <div class="privacy">
+      <h2>Gizlilik</h2>
+      <p>İlaç Takip hiçbir kişisel veri toplamaz, sunucuya göndermez ve üçüncü taraflarla paylaşmaz. İlaç adları, saatler ve kullanım geçmişi yalnızca cihazının yerel depolamasında tutulur.</p>
+      <p>Uygulama analiz aracı, reklam ağı veya izleme yazılımı içermez.</p>
+      <p style="margin-top:16px"><a href="gizlilik-politikasi.html">Gizlilik politikasının tamamını oku →</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div><strong>İlaç Takip</strong> — Ben Yapabilirim</div>
+      <div>
+        <a href="mailto:aiprogrammer06@gmail.com">aiprogrammer06@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="gizlilik-politikasi.html">Gizlilik</a>
+      </div>
+    </div>
+    <p class="disclaimer">
+      İlaç Takip yalnızca bir hatırlatma aracıdır. Tıbbi tavsiye, teşhis veya tedavi sağlamaz.
+      İlaç kullanımınla ilgili tüm kararlarda doktoruna veya eczacına danış.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
